@@ -15,6 +15,23 @@
 			}
 		  );
 
+		jQuery('.xyz_ips_up_button').on('click', function (e) {
+			e.stopPropagation();
+			var $button = jQuery(this);
+			var $menu = jQuery('.xyz_ips_menu_links');
+			var isOpen = $menu.is(':visible');
+			$menu.slideToggle(200);
+			jQuery('body').toggleClass('xyz-ips-menu-open', !isOpen);
+			$button.attr('aria-expanded', !isOpen);
+			$menu.attr('aria-hidden', isOpen);
+		});
+		jQuery(document).on('click', function (e) {
+			if (!jQuery(e.target).closest('.xyz_ips_quick_links').length) {
+				jQuery('.xyz_ips_menu_links').slideUp(150).attr('aria-hidden', true);
+				jQuery('body').removeClass('xyz-ips-menu-open');
+				jQuery('.xyz_ips_up_button').attr('aria-expanded', false);
+			}
+		});
 		let ips_deactivateURL = '';
 		jQuery(document).on('click', '.xyz-ips-deactivate-link', function(e) {
 			e.preventDefault();

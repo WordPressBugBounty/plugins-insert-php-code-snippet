@@ -1,279 +1,243 @@
 <?php
-if( !defined('ABSPATH') ){ exit();}
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$xyz_ips_tick = '<span class="xyz_ips_compare_icon xyz_ips_compare_yes" aria-label="Included"></span>';
+$xyz_ips_cross = '<span class="xyz_ips_compare_icon xyz_ips_compare_no" aria-label="Not included"></span>';
 ?>
 
+<div class="xyz_ips_about_page">
+	<div class="xyz_ips_page_header">
+		<h2 class="xyz_ips_page_title">
+			About Insert PHP Code Snippet
+			<span class="xyz_ips_about_version">V <?php echo esc_html( xyz_ips_plugin_get_version() ); ?></span>
+		</h2>
+	</div>
 
-<h1 style="visibility: visible;">Insert PHP Code Snippet (V <?php echo xyz_ips_plugin_get_version(); ?>)</h1>
+	<div class="xyz_ips_about_intro_card">
+		<p class="xyz_ips_about_intro">
+			Integrate PHP code seamlessly into your WordPress site. This plugin lets you generate a shortcode for any PHP, HTML, JavaScript, or CSS snippet and use it in pages, posts, and widgets.
+			Insert PHP Code Snippet is developed and maintained by
+			<a href="https://xyzscripts.com" target="_blank" rel="noopener noreferrer">xyzscripts</a>.
+		</p>
+		<p class="xyz_ips_about_intro_secondary">
+			Need more power? Try
+			<a href="https://xyzscripts.com/wordpress-plugins/xyz-wp-insert-code-snippet/details" target="_blank" rel="noopener noreferrer">XYZ WP Insert Code Snippet</a>
+			— the premium edition with advanced placement, targeting, import/export, and privilege controls.
+		</p>
+		<div class="xyz_ips_about_cta_row">
+			<a class="xyz_ips_about_cta_primary" href="https://xyzscripts.com/members/product/purchase/XYZWPICSPRE" target="_blank" rel="noopener noreferrer">Buy Premium</a>
+			<a class="xyz_ips_about_cta_secondary" href="https://xyzscripts.com/wordpress-plugins/xyz-wp-insert-code-snippet/details" target="_blank" rel="noopener noreferrer">View Premium Details</a>
+		</div>
+	</div>
 
-<div style="width: 99%">
-<p style="text-align: justify">
-Integrate PHP code seamlessly to your wordpress. This plugin lets you generate a shortcode corresponding to any random PHP code. The shortcodes can be used in your pages, posts and widgets.  Insert PHP Snippet is developed and maintained by <a href="http://xyzscripts.com" target="_blank">xyzscripts</a>.</p>
+	<div class="xyz_ips_about_compare_card">
+		<div class="xyz_ips_about_compare_header">
+			<h3 class="xyz_ips_about_compare_title">Free vs Premium</h3>
+			<p class="xyz_ips_about_compare_subtitle">Quick feature comparison for your reference</p>
+		</div>
 
+		<div class="xyz_ips_compare_table_wrap">
+			<table class="xyz_ips_compare_table">
+				<thead>
+					<tr>
+						<th scope="col" class="xyz_ips_compare_col_group">Feature group</th>
+						<th scope="col" class="xyz_ips_compare_col_feature">Feature</th>
+						<th scope="col" class="xyz_ips_compare_col_plan">Free</th>
+						<th scope="col" class="xyz_ips_compare_col_plan xyz_ips_compare_col_premium">Premium</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td rowspan="5" class="xyz_ips_compare_group"><span>Shortcodes</span></td>
+						<td>Convert HTML snippets to shortcodes</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Convert Javascript codes to shortcodes</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Convert CSS codes to shortcodes</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Convert PHP snippets to shortcodes</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Passing custom parameters to shortcode</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
 
-<p style="text-align: justify">
-	If you would like to have more features , please try <a
-		href="https://xyzscripts.com/wordpress-plugins/xyz-wp-insert-code-snippet/details"
-		target="_blank">XYZ WP Insert Code Snippet</a> which is a premium version of this
-	plugin. We have included a quick comparison of the free and premium
-	plugins for your reference.
-</p>
- </div>
- <table class="xyz-ips-premium-comparison" cellspacing=0 style="width: 99%;">
-	<tr style="background-color: #EDEDED">
-		<td><h2>Feature group</h2></td>
-		<td><h2>Feature</h2></td>
-		<td><h2>Free</h2>
-		</td>
-		<td><h2>Premium</h2></td>
-	</tr>
-	<!-- Supported Media  -->
-	<tr>
-		<td rowspan="5"><h4>Shortcodes</h4></td>
-		<td>Convert HTML snippets to shortcodes</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	<tr>
-		<td>Convert Javascript codes to shortcodes</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td>Convert CSS codes to shortcodes</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td>Convert PHP snippets to shortcodes</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td><b>Passing custom parameters to shortcode</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-    <td rowspan="9"><h4>Snippet Placement Methods</h4></td>
-    <td><b>Shortcode (Manual)</b></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Execute on Demand</b></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Global:</b> (Site-wide PHP snippet)</td>
-    <td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Admin Panel (All Pages & Body):</b>  (Every Admin Page, Admin Body)</td>
-    <td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Admin Panel (Header & Footer):</b> (Admin Header, Admin Footer)</td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Front End (All Pages & Body):</b> (All Pages, Body of Front End)</td>
-    <td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Front End (Header & Footer):</b> (Front End Header, Front End Footer)</td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Specific Page:</b> (Before Content, After Content, Before Paragraph, After Paragraph)</td>
-    <td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-<tr>
-    <td><b>Automatic - Archive Pages: </b> (Insert Before Excerpt, Insert After Excerpt, Between Posts, Before Post, After Post)</td>
-    <td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-    <td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>"></td>
-</tr>
-		<!-- Posting Options  -->
-	<tr>
-		<td rowspan="3"><h4>Third party code</h4></td>
-		<td>Insert adsense or any adcode</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-		
-	<tr>
-		<td>Insert addthis or any social bookmarking code</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	<tr>
-		<td>Insert flash, videos etc. to your posts,pages and widgets</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
+					<tr>
+						<td rowspan="9" class="xyz_ips_compare_group"><span>Snippet Placement</span></td>
+						<td>Shortcode (Manual)</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Execute on Demand</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Global (Site-wide PHP snippet)</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Admin Panel (All Pages &amp; Body)</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Admin Panel (Header &amp; Footer)</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Front End (All Pages &amp; Body)</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Front End (Header &amp; Footer)</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Specific Page</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Automatic - Archive Pages</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
 
-	<!-- Snippet Management  -->
-	
-	<tr>
-	<td rowspan="4"><h4>Snippet Management</h4></td>
-		<td><b>Syntax highlighter for snippet creation</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	
-	<tr>
-		<td><b>Option to duplicate snippet</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	<tr>
-		<td><b>Export snippets</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td><b>Import snippets</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-     <!-- Privilege Management  -->
-	<tr>
-	<td rowspan="3"><h4>Privilege Management</h4></td>
-		<td><b>Role/User based Snippet Management Privilege</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	<tr>
-		<td><b>Role/User based Snippet Usage Privilege</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td><b>Master Password for super admin</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<!-- Snippet Targeting  -->
-	<tr>
-	<td rowspan="5"><h4>Snippet Targeting</h4></td>
-		<td><b>Geographic Targeting</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
- 	<tr>
-		<td><b>Device Targeting</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td><b>User Targeting</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td><b>Role Targeting</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-		<tr>
-		<td><b>Date & Time Targeting</b></td>
-		<td><img src="<?php echo plugins_url('images/cross.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<!-- Integration  -->
-		
-	<tr>
-	<td rowspan="3"><h4>Integration</h4></td>
-		<td>Integrate to posts/pages</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	<tr>
-		<td>Support for shortcodes in widgets</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	
-	<tr>
-		<td>Dropdown menu in TinyMCE editor to pick snippets easily</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-		<td><img src="<?php echo plugins_url('images/tick.png',XYZ_INSERT_PHP_PLUGIN_FILE);?>">
-		</td>
-	</tr>
-	<tr>
-		<td rowspan="2"><h4>Other</h4></td>
-		<td>Price</td>
-		<td>FREE</td>
-		<td>Starts from 19 USD</td>
-	</tr>
-	<tr>
-		<td>Purchase</td>
-		<td></td>
-		<td style="padding: 2px" ><a target="_blank"href="https://xyzscripts.com/members/product/purchase/XYZWPICSPRE"  class="xyz-ips-buy-button">Buy Now</a>
-		</td>
-	</tr>
-			
-</table>
-<br/>
-<div style="clear: both;"></div>
-<?php 
+					<tr>
+						<td rowspan="3" class="xyz_ips_compare_group"><span>Third party code</span></td>
+						<td>Insert adsense or any adcode</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Insert addthis or any social bookmarking code</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Insert flash, videos etc. to your posts, pages and widgets</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
 
-?>
+					<tr>
+						<td rowspan="4" class="xyz_ips_compare_group"><span>Snippet Management</span></td>
+						<td>Syntax highlighter for snippet creation</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Option to duplicate snippet</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Export snippets</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Import snippets</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+
+					<tr>
+						<td rowspan="3" class="xyz_ips_compare_group"><span>Privilege Management</span></td>
+						<td>Role/User based Snippet Management Privilege</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Role/User based Snippet Usage Privilege</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Master Password for super admin</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+
+					<tr>
+						<td rowspan="5" class="xyz_ips_compare_group"><span>Snippet Targeting</span></td>
+						<td>Geographic Targeting</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Device Targeting</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>User Targeting</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Role Targeting</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Date &amp; Time Targeting</td>
+						<td><?php echo $xyz_ips_cross; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+
+					<tr>
+						<td rowspan="3" class="xyz_ips_compare_group"><span>Integration</span></td>
+						<td>Integrate to posts/pages</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Support for shortcodes in widgets</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+					<tr>
+						<td>Dropdown menu in TinyMCE editor to pick snippets easily</td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo $xyz_ips_tick; ?></td>
+					</tr>
+
+					<tr class="xyz_ips_compare_footer_row">
+						<td rowspan="2" class="xyz_ips_compare_group"><span>Other</span></td>
+						<td>Price</td>
+						<td><span class="xyz_ips_compare_price_free">FREE</span></td>
+						<td><span class="xyz_ips_compare_price_premium">Starts from $19</span></td>
+					</tr>
+					<tr class="xyz_ips_compare_footer_row">
+						<td>Purchase</td>
+						<td></td>
+						<td>
+							<a class="xyz_ips_buy_now_btn" target="_blank" rel="noopener noreferrer" href="https://xyzscripts.com/members/product/purchase/XYZWPICSPRE">Buy Now</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
