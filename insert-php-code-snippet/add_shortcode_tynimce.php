@@ -24,7 +24,7 @@ function xyz_ips_register_tinymce_button( $buttons ) {
 }
 
 function xyz_ips_add_tinymce_button( $plugin_array ) {
-	$plugin_array['xyz_ips_buttons'] = get_site_url() . '/index.php?wp_ips=editor_plugin_js';
+	$plugin_array['xyz_ips_buttons'] = esc_url( get_site_url() . '/index.php?wp_ips=editor_plugin_js' );
 	return $plugin_array;
 }
 	

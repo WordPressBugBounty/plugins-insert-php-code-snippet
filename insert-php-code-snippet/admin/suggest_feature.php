@@ -2,7 +2,7 @@
 if( !defined('ABSPATH') ){ exit();}
 global $wpdb;$xyz_ips_message='';
 if(isset($_GET['xyz_ips_msg']))
-	$xyz_ips_message = $_GET['xyz_ips_msg'];
+	$xyz_ips_message = absint( wp_unslash( $_GET['xyz_ips_msg'] ) );
 	if($xyz_ips_message == 1){
 		?>
 	<div class="xyz_ips_system_notice_area_style1" id="xyz_ips_system_notice_area">
@@ -30,7 +30,10 @@ else if($xyz_ips_message == 3){
 if (isset($_POST) && isset($_POST['xyz_ips_send_mail']))
 {
 	
-	if (! isset( $_REQUEST['_wpnonce'] )|| ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'xyz_ips_suggest_feature_form_nonce' ))
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to perform this action.', 'insert-php-code-snippet' ) );
+	}
+	if (! isset( $_REQUEST['_wpnonce'] )|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'xyz_ips_suggest_feature_form_nonce' ))
 	{
 		wp_nonce_ays( 'xyz_ips_suggest_feature_form_nonce' );
 		exit();
@@ -38,11 +41,12 @@ if (isset($_POST) && isset($_POST['xyz_ips_send_mail']))
 	if (isset($_POST['xyz_ips_suggested_feature']) && $_POST['xyz_ips_suggested_feature']!='')
 	{
 		
-		$xyz_ips_feature_content=$_POST['xyz_ips_suggested_feature'];
+		$xyz_ips_feature_content = wp_kses_post( wp_unslash( $_POST['xyz_ips_suggested_feature'] ) );
 		$xyz_ips_sender_email = get_option('admin_email');
-		$entries0 = $wpdb->get_results( $wpdb->prepare( 'SELECT display_name FROM '.$wpdb->base_prefix.'users WHERE user_email=%s',array($xyz_ips_sender_email)));
-		foreach( $entries0 as $entry ) {
-			$xyz_ips_admin_username=$entry->display_name;
+		$xyz_ips_admin_username = '';
+		$xyz_ips_sender_user = get_user_by( 'email', $xyz_ips_sender_email );
+		if ( $xyz_ips_sender_user ) {
+			$xyz_ips_admin_username = $xyz_ips_sender_user->display_name;
 		}
 		$xyz_ips_recv_email='support@xyzscripts.com';
 		$xyz_ips_mail_subject="INSERT PHP CODE SNIPPET - FEATURE SUGGESTION";

@@ -3,17 +3,20 @@ if ( ! defined( 'ABSPATH' ) )
 	exit;
 
 global $wpdb;
-$_GET = stripslashes_deep($_GET);
 $xyz_ips_message =$search_name_db=$search_name= '';
 
 if(isset($_GET['xyz_ips_msg'])){
-	$xyz_ips_message = intval($_GET['xyz_ips_msg']);
+	$xyz_ips_message = absint( wp_unslash( $_GET['xyz_ips_msg'] ) );
 }
+// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Bare truthiness gate; each concrete sub-action below (search, bulk actions) verifies its own nonce before changing state.
 if($_POST)
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'You are not allowed to perform this action.', 'insert-php-code-snippet' ) );
+    }
     if(isset($_POST['search']))
     {
-        if(!isset($_REQUEST['_wpnonce'])||!wp_verify_nonce($_REQUEST['_wpnonce'],'snipp-manage_') ){
+        if(!isset($_REQUEST['_wpnonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])),'snipp-manage_') ){
             wp_nonce_ays( 'snipp-manage_' );
             exit;
         }
@@ -27,16 +30,16 @@ if($_POST)
     // }
 	if (isset($_POST['apply_ips_bulk_actions'])){
 		if (isset($_POST['ips_bulk_actions_snippet'])){
-			if(!isset($_REQUEST['_wpnonce'])||!wp_verify_nonce($_REQUEST['_wpnonce'],'bulk_actions_ips') )
+			if(!isset($_REQUEST['_wpnonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])),'bulk_actions_ips') )
     	{
             wp_nonce_ays( 'bulk_actions_ips' );
             exit;
         }
 		$xyz_ips_snippet_ids = [];
-			$ips_bulk_actions_snippet=$_POST['ips_bulk_actions_snippet'];
+			$ips_bulk_actions_snippet=intval(wp_unslash($_POST['ips_bulk_actions_snippet']));
 			if (isset($_POST['xyz_ips_snippet_ids']) && is_array($_POST['xyz_ips_snippet_ids']))
-			$xyz_ips_snippet_ids = array_map('intval', $_POST['xyz_ips_snippet_ids']);
- 				$xyz_ips_pageno = isset( $_GET['pagenum'] ) ? absint( $_GET['pagenum'] ) : 1;
+			$xyz_ips_snippet_ids = array_map('intval', wp_unslash($_POST['xyz_ips_snippet_ids']));
+ 				$xyz_ips_pageno = isset( $_GET['pagenum'] ) ? absint( wp_unslash( $_GET['pagenum'] ) ) : 1;
  				if (empty($xyz_ips_snippet_ids))
 				{
 					wp_safe_redirect(admin_url('admin.php?page=insert-php-code-snippet-manage&xyz_ips_msg=8&pagenum='.$xyz_ips_pageno));
@@ -46,6 +49,7 @@ if($_POST)
 				{
 					foreach ($xyz_ips_snippet_ids as $snippet_id)
 					{
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; WordPress APIs do not provide an equivalent operation.
 						$wpdb->query($wpdb->prepare( 'DELETE FROM  '.$wpdb->prefix.'xyz_ips_short_code  WHERE id=%d',$snippet_id)) ;
 					}
 					wp_safe_redirect(admin_url('admin.php?page=insert-php-code-snippet-manage&xyz_ips_msg=3&pagenum='.$xyz_ips_pageno));
@@ -54,6 +58,7 @@ if($_POST)
 				elseif ($ips_bulk_actions_snippet==0)//bulk-Deactivate
 				{
 					foreach ($xyz_ips_snippet_ids as $xyz_ips_snippetId)
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom snippet table has no equivalent WordPress API.
 						$wpdb->update($wpdb->prefix.'xyz_ips_short_code', array('status'=>2), array('id'=>$xyz_ips_snippetId));
 						wp_safe_redirect(admin_url('admin.php?page=insert-php-code-snippet-manage&xyz_ips_msg=4&pagenum='.$xyz_ips_pageno));
 						exit();
@@ -61,6 +66,7 @@ if($_POST)
 				elseif ($ips_bulk_actions_snippet==1)//bulk-activate
 				{
 					foreach ($xyz_ips_snippet_ids as $xyz_ips_snippetId)
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom snippet table has no equivalent WordPress API.
 						$wpdb->update($wpdb->prefix.'xyz_ips_short_code', array('status'=>1), array('id'=>$xyz_ips_snippetId));
 						wp_safe_redirect(admin_url('admin.php?page=insert-php-code-snippet-manage&xyz_ips_msg=4&pagenum='.$xyz_ips_pageno));
 						exit();
@@ -168,33 +174,47 @@ if($xyz_ips_message == 8)
 global $wpdb;
 $xyz_ips_sync_needed = get_option('xyz_ips_sync_needed');
 $xyz_ips_show_usage = get_option('xyz_ips_show_snippet_usage');
-$pagenum = isset( $_GET['pagenum'] ) ? absint( $_GET['pagenum'] ) : 1;
-$limit = get_option('xyz_ips_limit');
+$pagenum = isset( $_GET['pagenum'] ) ? absint( wp_unslash( $_GET['pagenum'] ) ) : 1;
+$limit = absint( get_option('xyz_ips_limit') );
+if ( $limit < 1 ) {
+	$limit = 20;
+}
 $offset = ( $pagenum - 1 ) * $limit;
+$allowed_sort_fields = array( 'id', 'title' );
 $field=get_option('xyz_ips_sort_field_name');
-$order=get_option('xyz_ips_sort_order');
+if ( ! in_array( $field, $allowed_sort_fields, true ) ) {
+	$field = 'id';
+}
+$allowed_sort_orders = array( 'asc', 'desc' );
+$sort_order = get_option('xyz_ips_sort_order');
+if ( ! in_array( $sort_order, $allowed_sort_orders, true ) ) {
+	$sort_order = 'desc';
+}
 if(isset($_POST['snippet_name']))
 {
-$search_name=sanitize_text_field($_POST['snippet_name']);
-$search_name_db=esc_sql($search_name);
+$search_name=sanitize_text_field(wp_unslash($_POST['snippet_name']));
 }
 if(isset($_POST['insertionMethod']))
 {
-	$insertionMethod =intval($_POST["insertionMethod"]);
+	$insertionMethod =absint(wp_unslash($_POST["insertionMethod"]));
+	if ( $insertionMethod > 3 ) {
+		$insertionMethod = 0;
+	}
 }
 else
 {
 	$insertionMethod =0;
 }
-$strInsertionMethod='';
-if (intval($insertionMethod)>0)
-{
-$strInsertionMethod=" AND insertionMethod=$insertionMethod";
+
+$search_like = '%' . $wpdb->esc_like( $search_name ) . '%';
+if ( $insertionMethod > 0 ) {
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table name uses $wpdb->prefix; $field and $sort_order are allowlisted; caching would hide newly saved snippets.
+	$entries = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}xyz_ips_short_code WHERE title LIKE %s AND insertionMethod = %d ORDER BY {$field} {$sort_order} LIMIT %d, %d", $search_like, $insertionMethod, $offset, $limit ) );
+} else {
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table name uses $wpdb->prefix; $field and $sort_order are allowlisted; caching would hide newly saved snippets.
+	$entries = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}xyz_ips_short_code WHERE title LIKE %s ORDER BY {$field} {$sort_order} LIMIT %d, %d", $search_like, $offset, $limit ) );
 }
 
-$entries = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->prefix}xyz_ips_short_code WHERE title LIKE %s {$strInsertionMethod} ORDER BY $field $order LIMIT %d, %d",	'%' . $wpdb->esc_like($search_name_db) . '%',$offset,$limit
-	)
-);
 $xyz_ips_add_url = admin_url('admin.php?page=insert-php-code-snippet-manage&action=snippet-add');
 ?>
 
@@ -216,7 +236,7 @@ $xyz_ips_add_url = admin_url('admin.php?page=insert-php-code-snippet-manage&acti
 		<p>Your site needs a one-time synchronization to build snippet usage records. This helps in displaying accurate usage statistics.</p>
 	</div>
 	<div class="xyz_ips_sync_actions">
-		<button type="button" id="xyz-start-sync" class="xyz_ips_btn xyz_ips_btn_primary" data-offset="<?php echo esc_attr($xyz_ips_sync_needed); ?>">
+		<button type="button" id="xyz-start-sync" class="xyz_ips_btn xyz_ips_btn_primary" data-offset="<?php echo esc_attr($xyz_ips_sync_needed); ?>"  data-security="<?php echo esc_attr(wp_create_nonce('xyz_ips_sync_usage')); ?>" >
 			<?php echo ( $xyz_ips_sync_needed > 1 ) ? 'Resume Sync' : 'Start Sync'; ?>
 		</button>
 		<span id="sync-progress"></span>
@@ -282,7 +302,7 @@ $xyz_ips_add_url = admin_url('admin.php?page=insert-php-code-snippet-manage&acti
 				?>
 		<tr>
 		<td class="xyz_ips_col_check">
-		<input type="checkbox" class="chk" value="<?php echo $snippetId; ?>" name="xyz_ips_snippet_ids[]" id="xyz_ips_snippet_ids_<?php echo $snippetId; ?>" form="xyz_ips_bulk_form" />
+		<input type="checkbox" class="chk" value="<?php echo esc_attr( $snippetId ); ?>" name="xyz_ips_snippet_ids[]" id="xyz_ips_snippet_ids_<?php echo esc_attr( $snippetId ); ?>" form="xyz_ips_bulk_form" />
 		</td>
 			<td class="xyz_ips_name" title="<?php echo esc_attr($entry->description); ?>"><?php
 			echo esc_html($entry->title);
@@ -316,6 +336,7 @@ elseif ($entry->insertionMethod == 2) {
 elseif ($entry->insertionMethod == 3) {
 	$placement_text ='<span class="xyz_ips_placement_inline"><span class="ips-badge ips-badge-ondemand">Execute on demand</span><span class="xyz_ips_inline_icon" onclick="xyz_ips_execute_shortcode('.(int)$entry->id.')" title="Click to execute"><img class="xyz_ips_img xyz_ips_img_table" title="Click to execute" src="'.esc_url(plugins_url('insert-php-code-snippet/images/play-button.png')).'"></span></span>';
 }
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Placement markup is assembled from hardcoded HTML and values escaped with esc_html/esc_url/intval.
 echo $placement_text;
 }?>
 </td>
@@ -333,12 +354,13 @@ echo $placement_text;
 			}
 		} elseif ($entry->insertionMethod == 2) {
 			$post_count=0;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; WordPress APIs do not provide an equivalent operation.
 			$post_count = $wpdb->get_var($wpdb->prepare(
 				"SELECT COUNT(*) FROM {$wpdb->prefix}xyz_ips_usage WHERE snippet_id = %d", 
 				$entry->id
 			));
 			if ($post_count > 0 && (get_option('xyz_ips_show_snippet_usage')==1)) {
-			  echo 'Used in ' . $count . ' posts/pages';
+			  echo 'Used in ' . absint( $count ) . ' posts/pages';
 			}else {
 			  if(get_option('xyz_ips_show_snippet_usage')!=1)
 			  echo '<span title="Usage details are hidden. Enable &quot;Show Snippet Usage Details&quot; in settings." style="cursor: help;">Hidden</span>';      else
@@ -366,14 +388,14 @@ echo $placement_text;
 					if($entry->status == 2){
 						$stat1 = admin_url('admin.php?page=insert-php-code-snippet-manage&action=snippet-status&snippetId='.$snippetId.'&status=1&pageno='.$pagenum);
 			?>
-			<a class="xyz_ips_action xyz_ips_action_activate" href='<?php echo wp_nonce_url($stat1,'ips-pstat_'.$snippetId); ?>' title="Activate" aria-label="Activate">
+			<a class="xyz_ips_action xyz_ips_action_activate" href='<?php echo esc_url( wp_nonce_url($stat1,'ips-pstat_'.$snippetId) ); ?>' title="Activate" aria-label="Activate">
 				<i class="fa fa-play" aria-hidden="true"></i>
 			</a>
 				<?php
 					}elseif ($entry->status == 1){
 						$stat2 = admin_url('admin.php?page=insert-php-code-snippet-manage&action=snippet-status&snippetId='.$snippetId.'&status=2&pageno='.$pagenum);
 					?>
-			<a class="xyz_ips_action xyz_ips_action_deactivate" href='<?php echo wp_nonce_url($stat2,'ips-pstat_'.$snippetId); ?>' title="Deactivate" aria-label="Deactivate">
+			<a class="xyz_ips_action xyz_ips_action_deactivate" href='<?php echo esc_url( wp_nonce_url($stat2,'ips-pstat_'.$snippetId) ); ?>' title="Deactivate" aria-label="Deactivate">
 				<i class="fa fa-pause" aria-hidden="true"></i>
 			</a>
 					<?php
@@ -381,12 +403,12 @@ echo $placement_text;
 
 				?>
 
-			<a class="xyz_ips_action xyz_ips_action_edit" href='<?php echo admin_url('admin.php?page=insert-php-code-snippet-manage&action=snippet-edit&snippetId='.$snippetId.'&pageno='.$pagenum); ?>' title="Edit Snippet" aria-label="Edit Snippet">
+			<a class="xyz_ips_action xyz_ips_action_edit" href='<?php echo esc_url( admin_url('admin.php?page=insert-php-code-snippet-manage&action=snippet-edit&snippetId='.$snippetId.'&pageno='.$pagenum) ); ?>' title="Edit Snippet" aria-label="Edit Snippet">
 				<i class="fa fa-pencil" aria-hidden="true"></i>
 			</a>
 
 			<?php $delurl = admin_url('admin.php?page=insert-php-code-snippet-manage&action=snippet-delete&snippetId='.$snippetId.'&pageno='.$pagenum);?>
-			<a class="xyz_ips_action xyz_ips_action_danger" href='<?php echo wp_nonce_url($delurl,'ips-pdel_'.$snippetId); ?>' title="Delete Snippet" aria-label="Delete Snippet" onclick="javascript: return confirm('Please click \'OK\' to confirm ');">
+			<a class="xyz_ips_action xyz_ips_action_danger" href='<?php echo esc_url( wp_nonce_url($delurl,'ips-pdel_'.$snippetId) ); ?>' title="Delete Snippet" aria-label="Delete Snippet" onclick="javascript: return confirm('Please click \'OK\' to confirm ');">
 				<i class="fa fa-trash" aria-hidden="true"></i>
 			</a>
 
@@ -396,7 +418,7 @@ echo $placement_text;
 			$page_url =add_query_arg( 'snippetId', $snippetId, $page_url );
 			$prewurl =esc_url($page_url);
 			if($entry->insertionMethod ==2) {?>
-			<a class="xyz_ips_action xyz_ips_action_preview" href='<?php echo $prewurl;?>' target="_blank" title="Preview" aria-label="Preview">
+			<a class="xyz_ips_action xyz_ips_action_preview" href='<?php echo esc_url( $prewurl ); ?>' target="_blank" title="Preview" aria-label="Preview">
 				<i class="fa fa-eye" aria-hidden="true"></i>
 			</a>
 			<?php }?>
@@ -426,6 +448,7 @@ echo $placement_text;
 		Add New PHP Code Snippet
 	</button>
 	<?php
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; WordPress APIs do not provide an equivalent operation.
 	$total = $wpdb->get_var( "SELECT COUNT(`id`) FROM ".$wpdb->prefix."xyz_ips_short_code" );
 	$num_of_pages = ceil( $total / $limit );
 
@@ -439,6 +462,7 @@ echo $placement_text;
 	) );
 
 	if ( $page_links ) {
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- paginate_links() output is generated by WordPress core from internally-validated values ($pagenum/$num_of_pages are int, 'base' is built from the current admin URL); wp_kses_post() would strip aria-current (added to KSES's global attributes only in WP 6.3) on the plugin's declared minimum of WP 5.0.
 		echo '<div class="xyz_ips_pagination">' . $page_links . '</div>';
 	}
 	?>
@@ -448,40 +472,59 @@ echo $placement_text;
 <script type="text/javascript">
 jQuery(document).ready(function(){
 	jQuery("#chkAllSnippets").click(function(){
-		jQuery(".chk").prop("checked",jQuery("#chkAllSnippets").prop("checked"));
+	jQuery(".chk").prop(
+		"checked",
+		jQuery("#chkAllSnippets").prop("checked")
+	);
     });
-    // Handling the Sync Button click
+// Handle the Sync Button click.
     jQuery(document).on('click', '#xyz-start-sync', function(e) {
     e.preventDefault();
     let btn = jQuery(this);
     let progress = jQuery('#sync-progress');
     btn.prop('disabled', true).text('Syncing...');
-    // Read initial offset from button data attribute
-    let initialOffset = parseInt(btn.data('offset')) || 0;
+
+	let initialOffset = parseInt(btn.data('offset'), 10) || 0;
+	let security = btn.data('security');
     function runSyncBatch(offset) {
         jQuery.ajax({
             url: ajaxurl,
             type: 'POST',
             data: {
                 action: 'xyz_ips_sync_usage',
-                offset: offset
+				offset: offset,
+				security: security
             },
             success: function(response) {
-                if (response.success && response.data.status === 'processing') {
-                    progress.text('Processed ' + response.data.new_offset + ' posts...');
-                    // Update button data-offset to keep track
+				if (response.success &&
+					response.data.status === 'processing') {
+					progress.text(
+						'Processed ' + response.data.new_offset + ' posts...'
+					);
                     btn.data('offset', response.data.new_offset);
                     runSyncBatch(response.data.new_offset);
-                } else {
-                    progress.text('✅ Sync Complete!');
-                    btn.prop('disabled', false).text('Sync Usage Now');
-                    btn.data('offset', 0); // reset offset
+
+				} else if (response.success &&
+						   response.data.status === 'complete') {
+					progress.text('Sync Complete!');
+					btn.prop('disabled', false)
+					   .text('Sync Usage Now');
+					btn.data('offset', 0);
                     location.reload(); 
+				} else {
+					progress.text('Sync failed. Please try again.');
+					btn.prop('disabled', false)
+					   .text('Sync Usage Now');
                 }
             },
-            error: function() {
-                progress.text('❌ Sync failed. Please try again.');
-                btn.prop('disabled', false).text('Sync Usage Now');
+			error: function(xhr) {
+				let message = 'Sync failed. Please try again.';
+				if (xhr.status === 403) {
+					message = 'Permission denied or security verification failed. Please refresh the page and try again.';
+				}
+				progress.text(message);
+				btn.prop('disabled', false)
+				   .text('Sync Usage Now');
             }
         });
     }
@@ -560,7 +603,7 @@ else{
 function xyz_ips_execute_shortcode(id) {
 
 
-var nonce= '<?php echo wp_create_nonce('xyz_ips_execute_shortcode');?>';
+var nonce= '<?php echo esc_js( wp_create_nonce('xyz_ips_execute_shortcode') );?>';
 jQuery.ajax({
     url: ajaxurl, 
     type: 'POST',

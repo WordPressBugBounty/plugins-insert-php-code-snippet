@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 define('XYZ_IPS_INSERTION_METHOD', [ 
     'AUTOMATIC'=>1,

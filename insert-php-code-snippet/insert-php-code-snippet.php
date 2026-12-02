@@ -3,7 +3,7 @@
 Plugin Name: Insert PHP Code Snippet
 Plugin URI: http://xyzscripts.com/wordpress-plugins/insert-php-code-snippet/
 Description: Insert and run PHP code in your pages and posts easily using shortcodes. This plugin lets you create a shortcode for any PHP code and use it in your posts, pages, or widgets. It also includes flexible snippet placement options: Automatic, Execute on Demand, and Manual Shortcode.        
-Version: 1.4.8
+Version: 1.4.9
 Author: xyzscripts.com
 Author URI: http://xyzscripts.com/
 Text Domain: insert-php-code-snippet
@@ -64,7 +64,17 @@ if(get_option('xyz_credit_link')=="ips"){
 }
 function xyz_ips_credit() {	
 	$content = '<div style="width:100%;text-align:center; font-size:11px; clear:both"><a target="_blank" title="Insert PHP Snippet Wordpress Plugin" href="http://xyzscripts.com/wordpress-plugins/insert-php-code-snippet/">PHP Code Snippets</a> Powered By : <a target="_blank" title="PHP Scripts & Wordpress Plugins" href="http://www.xyzscripts.com" >XYZScripts.com</a></div>';
-	echo $content;
+	echo wp_kses(
+		$content,
+		array(
+			'div' => array( 'style' => true ),
+			'a'   => array(
+				'target' => true,
+				'title'  => true,
+				'href'   => true,
+			),
+		)
+	);
 }
 add_action('admin_init', 'xyz_ips_check_and_upgrade_plugin_version');
 
@@ -122,6 +132,7 @@ add_action('save_post', function($post_id, $post) {
     if (!$post) return;
     if ($post->post_status !== 'publish') {
     global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom usage table has no equivalent WordPress API.
         $wpdb->delete($wpdb->prefix . 'xyz_ips_usage', ['post_id' => $post_id]);
         return;
     }
@@ -133,6 +144,7 @@ add_action('save_post', function($post_id, $post) {
 }, 10, 2);
 add_action('before_delete_post', function($post_id) {
     global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom usage table has no equivalent WordPress API.
     $wpdb->delete($wpdb->prefix . 'xyz_ips_usage', ['post_id' => $post_id]);
 });
 }

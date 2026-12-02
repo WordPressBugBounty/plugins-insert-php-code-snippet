@@ -12,6 +12,7 @@ header( 'Content-Type: text/javascript' );
 global $wpdb;
 $buttonName = 'xyz_ips_snippet_selecter';
 
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; caching could serve a stale editor snippet list.
 $xyz_snippets_arr=$wpdb->get_results($wpdb->prepare( "SELECT id,title FROM ".$wpdb->prefix."xyz_ips_short_code WHERE status=%d and insertionMethod=%d ORDER BY id DESC",1,2),ARRAY_A );
 
 if(empty($xyz_snippets_arr))//if(count($xyz_snippets_arr)==0)
@@ -27,7 +28,7 @@ if(floatval(get_bloginfo('version'))>=3.9)
                /**
                * Inserts shortcode content
                */
-               ed.addButton( '<?php echo $buttonName;?>', {
+               ed.addButton( '<?php echo esc_js( $buttonName ); ?>', {
             	    title: 'Insert PHP Code Snippet',
 		            type: 'menubutton',
 		            icon: 'icon xyz-ips-own-icon',
@@ -35,8 +36,8 @@ if(floatval(get_bloginfo('version'))>=3.9)
 			            	
 			           		<?php foreach ($xyz_snippets_arr as $key=>$val) { ?>      
 			           			{
-			            		text: '<?php echo addslashes($val['title']); ?>',
-			            		value: '[xyz-ips snippet="<?php echo addslashes($val['title']); ?>"]',
+			            		text: <?php echo wp_json_encode( $val['title'] ); ?>,
+			            		value: <?php echo wp_json_encode( '[xyz-ips snippet="' . $val['title'] . '"]' ); ?>,
 			            		onclick: function() {
 			            			ed.selection.setContent(this.value());
 			            		}
@@ -92,13 +93,13 @@ if(floatval(get_bloginfo('version'))>=3.9)
             );
 	?>
 
-var tinymce_<?php echo $buttonName; ?> =<?php echo json_encode($xyz_snippets) ?>;
+var tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?> =<?php echo wp_json_encode( $xyz_snippets ); ?>;
 
 
 (function() {
 	//******* Load plugin specific language pack
 
-	tinymce.create('tinymce.plugins.<?php echo $buttonName; ?>', {
+	tinymce.create('tinymce.plugins.<?php echo esc_js( $buttonName ); ?>', {
 		/**
 		 * Initializes the plugin, this will be executed after the plugin has been created.
 		 * This call is done before the editor instance has finished it's initialization so use the onInit event
@@ -109,9 +110,9 @@ var tinymce_<?php echo $buttonName; ?> =<?php echo json_encode($xyz_snippets) ?>
 		 */
 		init : function(ed, url) {
 
-         tinymce_<?php echo $buttonName; ?>.insert = function(){
+         tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.insert = function(){
                 if(this.v && this.v != ''){
-                tinymce.execCommand('mceInsertContent', false, '[xyz-ips snippet="'+tinymce_<?php echo $buttonName; ?>.xyz_ips_snippets[this.v]['title']+'"]');
+                tinymce.execCommand('mceInsertContent', false, '[xyz-ips snippet="'+tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.xyz_ips_snippets[this.v]['title']+'"]');
 				}
             };
 			
@@ -128,22 +129,22 @@ var tinymce_<?php echo $buttonName; ?> =<?php echo json_encode($xyz_snippets) ?>
 		 * @return {tinymce.ui.Control} New control instance or null if no control was created.
 		 */
 		createControl : function(n, cm) {
-			if(n=='<?php echo $buttonName; ?>'){
-                var c = cm.createSplitButton('<?php echo $buttonName; ?>', {
-                     title : tinymce_<?php echo $buttonName; ?>.title,
-					 image :  tinymce_<?php echo $buttonName; ?>.url,
-                     onclick : tinymce_<?php echo $buttonName; ?>.insert
+			if(n=='<?php echo esc_js( $buttonName ); ?>'){
+                var c = cm.createSplitButton('<?php echo esc_js( $buttonName ); ?>', {
+                     title : tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.title,
+					 image :  tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.url,
+                     onclick : tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.insert
                 });
 
                 // Add some values to the list box
               
 
 				c.onRenderMenu.add(function(c, m){
-		                 for (var id in tinymce_<?php echo $buttonName; ?>.xyz_ips_snippets){
+		                 for (var id in tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.xyz_ips_snippets){
                             m.add({
                                 v : id,
-                                title : tinymce_<?php echo $buttonName; ?>.xyz_ips_snippets[id]['title'],
-                                onclick : tinymce_<?php echo $buttonName; ?>.insert
+                                title : tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.xyz_ips_snippets[id]['title'],
+                                onclick : tinymce_<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS identifier/object name. ?>.insert
                             });
                         }
                     });
@@ -160,7 +161,7 @@ var tinymce_<?php echo $buttonName; ?> =<?php echo json_encode($xyz_snippets) ?>
 	});
 
 	// Register plugin
-	tinymce.PluginManager.add('<?php echo $buttonName; ?>', tinymce.plugins.<?php echo $buttonName; ?>);
+	tinymce.PluginManager.add('<?php echo esc_js( $buttonName ); ?>', tinymce.plugins.<?php echo $buttonName; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded internal identifier (not user input) used to form a bare JS object name. ?>);
 })();
 
 <?php } ?>

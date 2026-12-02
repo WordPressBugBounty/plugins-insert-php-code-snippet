@@ -4,8 +4,10 @@ if ( ! defined( 'ABSPATH' ) )
 
 global $wpdb;
 // Load the options
-if(!$_POST && isset($_GET['ips_notice'])&& $_GET['ips_notice'] == 'hide'){
-    if (! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( $_REQUEST['_wpnonce'],'ips-shw')){
+$xyz_ips_notice_request = isset( $_GET['ips_notice'] ) ? sanitize_key( wp_unslash( $_GET['ips_notice'] ) ) : '';
+// phpcs:ignore WordPress.Security.NonceVerification.Missing -- $_POST is only checked for truthiness to gate a GET-triggered notice dismissal; the actual state change below is nonce-verified via check on '_wpnonce' before update_option() runs.
+if(!$_POST && $xyz_ips_notice_request === 'hide'){
+    if (! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ),'ips-shw')){
         wp_nonce_ays( 'ips-shw');
         exit;
     }
@@ -25,42 +27,45 @@ if(!$_POST && isset($_GET['ips_notice'])&& $_GET['ips_notice'] == 'hide'){
 }
 
 if($_POST){
-    if (! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'ips-psetting_' )) {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'You are not allowed to perform this action.', 'insert-php-code-snippet' ) );
+    }
+    if (! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'ips-psetting_' )) {
         wp_nonce_ays( 'ips-psetting_' );
         exit;
     }
     else{
         $_POST=xyz_trim_deep($_POST);
-        $_POST = stripslashes_deep($_POST);
 
-        $xyz_ips_pre_ads = intval($_POST['xyz_ips_pre_ads']);
-        $xyz_ips_limit = abs(intval($_POST['xyz_ips_limit']));
+        $xyz_ips_pre_ads = isset( $_POST['xyz_ips_pre_ads'] ) ? absint( wp_unslash( $_POST['xyz_ips_pre_ads'] ) ) : 0;
+        update_option( 'xyz_ips_premium_version_ads', $xyz_ips_pre_ads ? 1 : 0 );
+        $xyz_ips_limit = isset( $_POST['xyz_ips_limit'] ) ? abs( intval( wp_unslash( $_POST['xyz_ips_limit'] ) ) ) : 20;
 
         if($xyz_ips_limit==0)$xyz_ips_limit=20;
-        $xyz_ips_credit = sanitize_text_field($_POST['xyz_ips_credit']);
+        $xyz_ips_credit = isset( $_POST['xyz_ips_credit'] ) ? sanitize_text_field( wp_unslash( $_POST['xyz_ips_credit'] ) ) : '0';
 
-        if(($xyz_ips_credit=="ips")||($xyz_ips_credit==0))
+        if(($xyz_ips_credit=="ips")||($xyz_ips_credit=="0"))
             update_option('xyz_credit_link',$xyz_ips_credit);
 
-        $xyz_ips_auto_insert = intval($_POST['xyz_ips_auto_insert']);
-        update_option('xyz_ips_auto_insert',$xyz_ips_auto_insert);
+        $xyz_ips_auto_insert = isset( $_POST['xyz_ips_auto_insert'] ) ? absint( wp_unslash( $_POST['xyz_ips_auto_insert'] ) ) : 0;
+        update_option('xyz_ips_auto_insert',$xyz_ips_auto_insert ? 1 : 0);
 
-        $xyz_ips_exec_in_editor = intval($_POST['xyz_ips_exec_in_editor']);
-        update_option('xyz_ips_exec_in_editor',$xyz_ips_exec_in_editor);
-        $xyz_ips_auto_exception = intval($_POST['xyz_ips_auto_exception']);
-        update_option('xyz_ips_auto_exception',$xyz_ips_auto_exception);
+        $xyz_ips_exec_in_editor = isset( $_POST['xyz_ips_exec_in_editor'] ) ? absint( wp_unslash( $_POST['xyz_ips_exec_in_editor'] ) ) : 0;
+        update_option('xyz_ips_exec_in_editor',$xyz_ips_exec_in_editor ? 1 : 0);
+        $xyz_ips_auto_exception = isset( $_POST['xyz_ips_auto_exception'] ) ? absint( wp_unslash( $_POST['xyz_ips_auto_exception'] ) ) : 0;
+        update_option('xyz_ips_auto_exception',$xyz_ips_auto_exception ? 1 : 0);
 
-        $xyz_ips_exception_email=sanitize_text_field($_POST['xyz_ips_exception_email']);
+        $xyz_ips_exception_email = isset( $_POST['xyz_ips_exception_email'] ) ? sanitize_email( wp_unslash( $_POST['xyz_ips_exception_email'] ) ) : '';
         update_option('xyz_ips_exception_email',$xyz_ips_exception_email);
 
-        $xyz_ips_show_snippet_usage=intval($_POST['xyz_ips_show_snippet_usage']);
-		update_option('xyz_ips_show_snippet_usage',$xyz_ips_show_snippet_usage);
-        $xyz_ips_sortfield=sanitize_text_field($_POST['xyz_ips_sort_by_field']);
+        $xyz_ips_show_snippet_usage = isset( $_POST['xyz_ips_show_snippet_usage'] ) ? absint( wp_unslash( $_POST['xyz_ips_show_snippet_usage'] ) ) : 0;
+		update_option('xyz_ips_show_snippet_usage',$xyz_ips_show_snippet_usage ? 1 : 0);
+        $xyz_ips_sortfield = isset( $_POST['xyz_ips_sort_by_field'] ) ? sanitize_text_field( wp_unslash( $_POST['xyz_ips_sort_by_field'] ) ) : 'id';
 
         if(($xyz_ips_sortfield=="id")||($xyz_ips_sortfield=="title"))
             update_option('xyz_ips_sort_field_name',$xyz_ips_sortfield);
 
-        $xyz_ips_sortorder=sanitize_text_field($_POST['xyz_ips_sort_by_order']);
+        $xyz_ips_sortorder = isset( $_POST['xyz_ips_sort_by_order'] ) ? sanitize_text_field( wp_unslash( $_POST['xyz_ips_sort_by_order'] ) ) : 'desc';
 
         if(($xyz_ips_sortorder=="asc")||($xyz_ips_sortorder=="desc"))
             update_option('xyz_ips_sort_order',$xyz_ips_sortorder);
@@ -131,7 +136,7 @@ if($_POST){
 					<p>Number of snippets shown on each page of the list.</p>
 				</div>
 				<div class="xyz_ips_setting_control">
-					<input name="xyz_ips_limit" type="text" id="xyz_ips_limit" inputmode="numeric" value="<?php if(isset($_POST['xyz_ips_limit']) ){echo abs(intval($_POST['xyz_ips_limit']));}else{echo esc_attr(get_option('xyz_ips_limit'));} ?>" />
+					<input name="xyz_ips_limit" type="text" id="xyz_ips_limit" inputmode="numeric" value="<?php if(isset($_POST['xyz_ips_limit']) ){echo esc_attr( abs( intval( wp_unslash( $_POST['xyz_ips_limit'] ) ) ) );}else{echo esc_attr(get_option('xyz_ips_limit'));} ?>" />
 				</div>
 			</div>
 			<div class="xyz_ips_setting_row">
@@ -194,7 +199,7 @@ if($_POST){
 					<p>Address that receives a report when a snippet throws an error.</p>
 				</div>
 				<div class="xyz_ips_setting_control">
-					<input name="xyz_ips_exception_email" type="text" id="xyz_ips_exception_email" value="<?php if(isset($_POST['xyz_ips_exception_email']) ){echo esc_attr($_POST['xyz_ips_exception_email']);}else{if(get_option('xyz_ips_exception_email')!="0"){echo esc_attr(get_option('xyz_ips_exception_email'));}} ?>" />
+					<input name="xyz_ips_exception_email" type="text" id="xyz_ips_exception_email" value="<?php if(isset($_POST['xyz_ips_exception_email']) ){echo esc_attr( sanitize_email( wp_unslash( $_POST['xyz_ips_exception_email'] ) ) );}else{if(get_option('xyz_ips_exception_email')!="0"){echo esc_attr(get_option('xyz_ips_exception_email'));}} ?>" />
 				</div>
 			</div>
 		</div>

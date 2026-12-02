@@ -17,6 +17,7 @@ if(!function_exists('xyz_ips_run_upgrade_routines'))
 function xyz_ips_run_upgrade_routines() {
 	global $wpdb;
 	if (is_multisite()) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Required to run upgrades on each site in a network; no WordPress API returns all blog IDs with equivalent results.
 		$blog_ids = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs");
 		foreach ($blog_ids as $blog_id) {
 			switch_to_blog($blog_id);
@@ -113,6 +114,7 @@ add_filter( 'plugin_row_meta','xyz_ips_links',10,2);
 if (!function_exists('xyz_ips_page_exists_by_slug')) {
     function xyz_ips_page_exists_by_slug($slug) {
         global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct lookup by slug is required during install to avoid creating duplicate preview pages.
         return (int) $wpdb->get_var($wpdb->prepare(
             "SELECT ID FROM {$wpdb->posts} 
              WHERE post_name = %s 
@@ -120,28 +122,34 @@ if (!function_exists('xyz_ips_page_exists_by_slug')) {
              LIMIT 1", 
             $slug
         ));
-}
+    }
 }
 if(!function_exists('xyz_ips_get_link_by_slug'))
 {
 
 function xyz_ips_get_link_by_slug($slug, $type = 'page'){
   $post = get_page_by_path($slug, OBJECT, $type);
+  if ( ! $post ) {
+    return '';
+  }
   return get_permalink($post->ID);
 }
 }
 
 function xyz_ips_preview_page( $content ) {
-    if ( strcmp( 'xyz-ics-preview-page', get_post_field( 'post_name' ) ) === 0 ) {
+    if ( strcmp( 'xyz-ics-preview-page', get_post_field( 'post_name' ) ) === 0 && current_user_can( 'manage_options' ) ) {
 
 			$xyz_ips_snippetId="";
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only preview lookup by numeric ID; no state is changed.
 			if(isset($_GET['snippetId']))
-			$xyz_ips_snippetId=intval($_GET['snippetId']);
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only preview lookup by numeric ID; no state is changed.
+			$xyz_ips_snippetId=absint(wp_unslash($_GET['snippetId']));
 
 			if($xyz_ips_snippetId!="" && is_numeric($xyz_ips_snippetId))
 			{
 				global $wpdb;
 				
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; WordPress APIs do not provide an equivalent operation.
 					$snippetDetails = $wpdb->get_results($wpdb->prepare( 'SELECT * FROM '.$wpdb->prefix.'xyz_ips_short_code WHERE id=%d LIMIT 0,1',$xyz_ips_snippetId )) ;
 					if(!empty($snippetDetails)) {
 					$snippetDetails = $snippetDetails[0];
@@ -170,26 +178,32 @@ if(!function_exists('xyz_ips_get_shortcode_usage_count')){
 // Get shortcode usage count (admin-only)
 function xyz_ips_get_shortcode_usage_count($snippet_title) {
     global $wpdb;
-    $shortcode = '[xyz-ips snippet="' . esc_sql($snippet_title) . '"';
-    $query = $wpdb->prepare(
+    $shortcode = '[xyz-ips snippet="' . $snippet_title . '"';
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Usage count is read from post content; caching could report stale snippet usage.
+    return (int) $wpdb->get_var(
+        $wpdb->prepare(
         "SELECT COUNT(ID)
          FROM {$wpdb->posts}
          WHERE post_status = 'publish'
          AND post_content LIKE %s",
         '%' . $wpdb->esc_like($shortcode) . '%'
+        )
     );
-    return (int) $wpdb->get_var($query);
 }
 }
+
 if(!function_exists('xyz_ips_update_usage_for_post')){
 // --- Tracking Logic ---
 function xyz_ips_update_usage_for_post($post_id, $content, $post_type = 'post') {
     global $wpdb;
     $table_name = $wpdb->prefix . 'xyz_ips_usage';
+
     if (strpos($content, '[xyz-ips') === false) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom usage table has no equivalent WordPress API.
         $wpdb->delete($table_name, ['post_id' => $post_id]);
         return;
     }
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom usage table has no equivalent WordPress API.
     $wpdb->delete($table_name, ['post_id' => $post_id]);
     preg_match_all('/\[xyz-ips([^\]]*)\]/', $content, $shortcodes);
     $titles = [];
@@ -206,11 +220,13 @@ function xyz_ips_update_usage_for_post($post_id, $content, $post_type = 'post') 
     }
     $unique_snippets = array_unique($titles);
     foreach ($unique_snippets as $title) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; WordPress APIs do not provide an equivalent operation.
         $s_id = $wpdb->get_var($wpdb->prepare(
             "SELECT id FROM {$wpdb->prefix}xyz_ips_short_code WHERE title = %s",
             $title
         ));
         if ($s_id) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom usage table has no equivalent WordPress API.
             $wpdb->insert($table_name, [
                 'post_id'    => $post_id,
                 'snippet_id' => $s_id,

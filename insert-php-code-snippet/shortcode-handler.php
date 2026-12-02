@@ -9,6 +9,7 @@ include_once  'admin/constants.php';
 /* customization starts: Execute on demand and run now */
 
 $table_name = $wpdb->prefix . 'xyz_ips_short_code';
+// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table name is built from $wpdb->prefix only (not user input); values are passed through prepare() placeholders; caching could serve stale snippet code.
 $snippets = $wpdb->get_results($wpdb->prepare( "SELECT * FROM {$table_name} WHERE insertionMethod = %d AND status = %d",1, 1 ));
 foreach ($snippets as $snippet) {
 	
@@ -18,6 +19,7 @@ foreach ($snippets as $snippet) {
 		case XYZ_IPS_INSERTION_LOCATION['ADMIN_RUN_ON_HEADER']:
 			if (is_admin()) {
 				add_action('admin_head', function() use ($snippet) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Intentionally outputs the user-configured snippet without escaping because the plugin's purpose is to execute/render the original snippet.
 					echo xyz_execute_ips_snippet($snippet);
 				}, 10);
 			}
@@ -26,6 +28,7 @@ foreach ($snippets as $snippet) {
 			case XYZ_IPS_INSERTION_LOCATION['ADMIN_RUN_ON_FOOTER']:
 				if (is_admin()) {
 				add_action('admin_footer', function() use ($snippet) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Intentionally outputs the user-configured snippet without escaping because the plugin's purpose is to execute/render the original snippet.
 					echo xyz_execute_ips_snippet($snippet);
 				}, 10);
 			}
@@ -37,6 +40,7 @@ foreach ($snippets as $snippet) {
 			case XYZ_IPS_INSERTION_LOCATION['FRONTEND_RUN_ON_HEADER']:
 				if (!is_admin()) {
 				add_action('wp_head', function() use ($snippet) {
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Intentionally outputs the user-configured snippet without escaping because the plugin's purpose is to execute/render the original snippet.
 				echo xyz_execute_ips_snippet($snippet);
 				}, 10);
 			}
@@ -48,6 +52,7 @@ foreach ($snippets as $snippet) {
 			
 					
 				add_action('wp_footer', function() use ($snippet) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Intentionally outputs the user-configured snippet without escaping because the plugin's purpose is to execute/render the original snippet.
 					echo xyz_execute_ips_snippet($snippet);
 					
 				}, 10);
@@ -98,6 +103,7 @@ $exception_msg="";
 try {
 
 
+// phpcs:ignore Squiz.PHP.Eval.Discouraged -- Intentional PHP snippet execution is the core functionality of this plugin.
 eval($content_to_eval);
 } catch (Throwable $e) { // For PHP 7 and later
 $exception_occur = 1;
@@ -155,16 +161,22 @@ function xyz_ips_display_content($xyz_snippet_name){
         if ( wp_doing_ajax() ) {
             $builder_actions = ['elementor_preview', 'wpb_pb_preview', 'et_pb_preview'];
             // Check for Elementor, WPBakery, Divi actions
-            if ( isset( $_REQUEST['action'] ) && in_array( $_REQUEST['action'], $builder_actions, true ) ) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only context detection to decide whether to render a preview; no state is changed.
+            $request_action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+            if ( $request_action && in_array( $request_action, $builder_actions, true ) ) {
                 // Allow shortcode execution in page builder previews
             }
         // Beaver Builder detection using URL parameters
-        if ( isset( $_REQUEST['fl_builder'] ) && isset( $_REQUEST['fl_builder'] ) ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only context detection to decide whether to render a preview; no state is changed.
+        if ( isset( $_REQUEST['fl_builder'] ) ) {
             // Allow execution for Beaver Builder preview
             }
         }
         // Classic Editor or Gutenberg Editor check (editing posts)
-        if ( is_admin() && isset( $_GET['post'] ) && 'edit' === $_GET['action'] ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only context detection to decide whether to render a preview; no state is changed.
+        $editor_action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only context detection to decide whether to render a preview; no state is changed.
+        if ( is_admin() && isset( $_GET['post'] ) && 'edit' === $editor_action ) {
             // Allow shortcode execution in Classic Editor or Gutenberg (when editing posts)
         }
     } elseif ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
@@ -172,6 +184,7 @@ function xyz_ips_display_content($xyz_snippet_name){
     }
     if(is_array($xyz_snippet_name)&& isset($xyz_snippet_name['snippet'])){
         $snippet_name = $xyz_snippet_name['snippet'];
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required for this custom table operation; caching could serve stale snippet code.
         $query = $wpdb->get_results($wpdb->prepare( "SELECT * FROM ".$wpdb->prefix."xyz_ips_short_code WHERE title=%s" ,$snippet_name));
         if(!empty($query))//if(count($query)>0)
         {
@@ -235,6 +248,7 @@ $exception_msg="";
       try {
 
 
+          // phpcs:ignore Squiz.PHP.Eval.Discouraged -- Intentional PHP snippet execution is the core functionality of this plugin.
           eval($content_to_eval);
       } catch (Throwable $e) { // For PHP 7 and later
           $exception_occur = 1;

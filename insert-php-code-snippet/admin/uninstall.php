@@ -10,6 +10,7 @@ function xyz_ips_network_uninstall($networkwide) {
 		if ($networkwide) {
 			$old_blog = $wpdb->blogid;
 			// Get all blog ids
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Required to uninstall from each site in a network; no WordPress API returns all blog IDs with equivalent results.
 			$blogids = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs");
 			foreach ($blogids as $blog_id) {
 				switch_to_blog($blog_id);
@@ -38,7 +39,9 @@ delete_option('xyz_ips_sync_needed');
 delete_option('xyz_ips_show_snippet_usage');
 delete_option('xyz_ips_preview_page_id');
 /* table delete*/
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom tables are removed only during plugin uninstall.
 $wpdb->query("DROP TABLE ".$wpdb->prefix."xyz_ips_short_code");
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom tables are removed only during plugin uninstall.
 $wpdb->query("DROP TABLE ".$wpdb->prefix."xyz_ips_usage");
 
 }

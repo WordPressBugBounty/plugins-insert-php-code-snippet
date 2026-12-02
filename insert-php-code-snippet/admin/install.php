@@ -10,6 +10,7 @@ function xyz_ips_network_install($networkwide) {
         if ($networkwide) {
             $old_blog = $wpdb->blogid;
             // Get all blog ids
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Required to run installation on each site in a network; no WordPress API returns all blog IDs with equivalent results.
             $blogids = $wpdb->get_col("SELECT blog_id FROM $wpdb->blogs");
             foreach ($blogids as $blog_id) {
                 switch_to_blog($blog_id);
@@ -46,8 +47,12 @@ function xyz_ips_install(){
 if ( version_compare( PHP_VERSION, '7.0.0', '<' ) ) {
     wp_die(
         sprintf(
-            'This plugin requires PHP version 7.0 or higher. You are using PHP %s. <a href="%s">Go back to Plugins page</a>.',
-            PHP_VERSION,
+            wp_kses(
+                /* translators: 1: current PHP version, 2: plugins screen URL */
+                __( 'This plugin requires PHP version 7.0 or higher. You are using PHP %1$s. <a href="%2$s">Go back to Plugins page</a>.', 'insert-php-code-snippet' ),
+                array( 'a' => array( 'href' => true ) )
+            ),
+            esc_html( PHP_VERSION ),
             esc_url( admin_url( 'plugins.php' ) )
         )
     );
@@ -98,17 +103,23 @@ if ( version_compare( PHP_VERSION, '7.0.0', '<' ) ) {
 `status` int NOT NULL,
 PRIMARY KEY (`id`)
 ) ENGINE=InnoDB ".$charset_collate." AUTO_INCREMENT=1";
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- DDL statement built only from $wpdb->prefix/charset_collate (no user input); CREATE TABLE identifiers cannot use $wpdb->prepare() placeholders.
     $wpdb->query($queryInsertPhp);
 
 
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema inspection is required to add missing columns during upgrades.
 	$tblcolums = $wpdb->get_col("SHOW COLUMNS FROM  ".$wpdb->prefix."xyz_ips_short_code");
     if(!(in_array("insertionMethod", $tblcolums)))
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Adding a missing column during plugin upgrade.
 	$wpdb->query("ALTER TABLE ".$wpdb->prefix."xyz_ips_short_code ADD insertionMethod int NOT NULL default 2");
     if(!(in_array("insertionLocation", $tblcolums)))
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Adding a missing column during plugin upgrade.
 	$wpdb->query("ALTER TABLE ".$wpdb->prefix."xyz_ips_short_code ADD insertionLocation int NOT NULL default 0");
 	if(!(in_array("insertionLocationType", $tblcolums)))
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Adding a missing column during plugin upgrade.
 	$wpdb->query("ALTER TABLE ".$wpdb->prefix."xyz_ips_short_code ADD insertionLocationType int NOT NULL default 0");
     if(!(in_array("description", $tblcolums)))
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Adding a missing column during plugin upgrade.
 	$wpdb->query("ALTER TABLE ".$wpdb->prefix."xyz_ips_short_code ADD description TEXT NULL ");
       $table_name      = $wpdb->prefix . 'xyz_ips_usage';
       $charset_collate = $wpdb->get_charset_collate();

@@ -2,11 +2,13 @@
 if ( ! defined( 'ABSPATH' ) )
 	 exit;
 
-	 if(isset($_GET['page']) && $_GET['page']=='insert-php-code-snippet-manage' ){
+	 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin page slug to decide whether to start output buffering; no state is changed.
+	 $xyz_ips_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+	 if ( $xyz_ips_page === 'insert-php-code-snippet-manage' ) {
 	     ob_start();
 	 }
 	 
-if(isset($_GET['page']) && $_GET['page']=='insert-php-code-snippet-suggest-features' ){
+if ( $xyz_ips_page === 'insert-php-code-snippet-suggest-features' ) {
 	ob_start();
 }
 add_action('admin_menu', 'xyz_ips_menu');
@@ -23,26 +25,28 @@ function xyz_ips_menu(){
 
 function xyz_ips_snippets(){
 	$formflag = 0;
-	if(isset($_GET['action']) && $_GET['action']=='snippet-delete' )
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing between admin sub-views; each destination performs its own nonce/capability checks before changing state.
+	$xyz_ips_action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+	if ( $xyz_ips_action === 'snippet-delete' )
 	{
 		include(dirname( __FILE__ ) . '/snippet-delete.php');
 		$formflag=1;
 	}
-	if(isset($_GET['action']) && $_GET['action']=='snippet-edit' )
+	if ( $xyz_ips_action === 'snippet-edit' )
 	{
 		require( dirname( __FILE__ ) . '/header.php' );
 		include(dirname( __FILE__ ) . '/snippet-edit.php');
 		require( dirname( __FILE__ ) . '/footer.php' );
 		$formflag=1;
 	}
-	if(isset($_GET['action']) && $_GET['action']=='snippet-add' )
+	if ( $xyz_ips_action === 'snippet-add' )
 	{	
 		require( dirname( __FILE__ ) . '/header.php' );
 		require( dirname( __FILE__ ) . '/snippet-add.php' );
 		require( dirname( __FILE__ ) . '/footer.php' );
 		$formflag=1;
 	}
-	if(isset($_GET['action']) && $_GET['action']=='snippet-status' )
+	if ( $xyz_ips_action === 'snippet-status' )
 	{
 		require( dirname( __FILE__ ) . '/snippet-status.php' );
 		$formflag=1;
@@ -83,7 +87,7 @@ function xyz_ips_add_style_script(){
 	$notice_ver = $current_version . '.' . ( file_exists( $notice_path ) ? filemtime( $notice_path ) : '0' );
 	$style_ver = $current_version . '.' . ( file_exists( $style_path ) ? filemtime( $style_path ) : '0' );
 	// Register and enqueue script with versioning
-	wp_register_script( 'xyz_ips_notice_script', plugins_url ('js/notice.js' , XYZ_INSERT_PHP_PLUGIN_FILE ),array('jquery'),$notice_ver);
+	wp_register_script( 'xyz_ips_notice_script', plugins_url ('js/notice.js' , XYZ_INSERT_PHP_PLUGIN_FILE ),array('jquery'),$notice_ver,true);
 	wp_enqueue_script( 'xyz_ips_notice_script' );
 	
 	// Register stylesheets

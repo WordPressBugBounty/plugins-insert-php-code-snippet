@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 function xyz_ips_admin_notice()
 {
 	add_thickbox();
@@ -43,17 +46,17 @@ $xyz_ips_notice = wp_nonce_url($xyz_ips_notice,'ips-shw');
 	<p>
 	<a href="https://wordpress.org/support/plugin/insert-php-code-snippet/reviews" class="button xyz_ips_rate_btn" target="_blank">Rate it 5★\'s on wordpress</a>';
 	if(get_option('xyz_credit_link')=="0")
-		echo '<a href="'.$xyz_ips_link.'" class="button xyz_ips_backlink_btn xyz_blink">Enable Backlink</a>';
+		echo '<a href="'.esc_url($xyz_ips_link).'" class="button xyz_ips_backlink_btn xyz_blink">Enable Backlink</a>';
 	
 	echo '<a class="button xyz_ips_share_btn" onclick=xyz_ips_shareon_tckbox();>Share on</a>
 		<a href="https://xyzscripts.com/donate/5" class="button xyz_ips_donate_btn" target="_blank">Donate</a>
 	
-	<a href="'.$xyz_ips_notice.'" class="button xyz_ips_show_btn">Don\'t Show This Again</a>
+	<a href="'.esc_url($xyz_ips_notice).'" class="button xyz_ips_show_btn">Don\'t Show This Again</a>
 	</p>
 	
 	<div id="show_share_icons_ips" style="display: none;">
-	<a class="button" style="background-color:#3b5998;color:white;margin-right:4px;margin-left:100px;margin-top: 25px;" href="http://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/insert-php-code-snippet/&text='.$sharelink_text_ips.'" target="_blank">Facebook</a>
-	<a class="button" style="background-color:#00aced;color:white;margin-right:4px;margin-left:20px;margin-top: 25px;" href="https://twitter.com/share?url=https://wordpress.org/plugins/insert-php-code-snippet/&text='.$sharelink_text_ips.'" target="_blank">Twitter</a>
+	<a class="button" style="background-color:#3b5998;color:white;margin-right:4px;margin-left:100px;margin-top: 25px;" href="'.esc_url('http://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/insert-php-code-snippet/&text='.$sharelink_text_ips).'" target="_blank">Facebook</a>
+	<a class="button" style="background-color:#00aced;color:white;margin-right:4px;margin-left:20px;margin-top: 25px;" href="'.esc_url('https://twitter.com/share?url=https://wordpress.org/plugins/insert-php-code-snippet/&text='.$sharelink_text_ips).'" target="_blank">Twitter</a>
 	<a class="button" style="background-color:#007bb6;color:white;margin-right:4px;margin-left:20px;margin-top: 25px;" href="https://www.linkedin.com/shareArticle?mini=true&url=https://wordpress.org/plugins/insert-php-code-snippet/" target="_blank">LinkedIn</a>
 	<a class="button" style="background-color:#dd4b39;color:white;margin-right:4px;margin-left:20px;margin-top: 25px;" href="https://plus.google.com/share?&hl=en&url=https://wordpress.org/plugins/insert-php-code-snippet/" target="_blank">google+</a>
 	

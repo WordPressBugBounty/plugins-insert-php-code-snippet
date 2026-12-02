@@ -3,6 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$xyz_ips_compare_icon_allowed = array(
+	'span' => array(
+		'class'      => true,
+		'aria-label' => true,
+	),
+);
 $xyz_ips_tick = '<span class="xyz_ips_compare_icon xyz_ips_compare_yes" aria-label="Included"></span>';
 $xyz_ips_cross = '<span class="xyz_ips_compare_icon xyz_ips_compare_no" aria-label="Not included"></span>';
 ?>
@@ -52,175 +58,175 @@ $xyz_ips_cross = '<span class="xyz_ips_compare_icon xyz_ips_compare_no" aria-lab
 					<tr>
 						<td rowspan="5" class="xyz_ips_compare_group"><span>Shortcodes</span></td>
 						<td>Convert HTML snippets to shortcodes</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Convert Javascript codes to shortcodes</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Convert CSS codes to shortcodes</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Convert PHP snippets to shortcodes</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Passing custom parameters to shortcode</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr>
 						<td rowspan="9" class="xyz_ips_compare_group"><span>Snippet Placement</span></td>
 						<td>Shortcode (Manual)</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Execute on Demand</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Global (Site-wide PHP snippet)</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Admin Panel (All Pages &amp; Body)</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Admin Panel (Header &amp; Footer)</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Front End (All Pages &amp; Body)</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Front End (Header &amp; Footer)</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Specific Page</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Automatic - Archive Pages</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr>
 						<td rowspan="3" class="xyz_ips_compare_group"><span>Third party code</span></td>
 						<td>Insert adsense or any adcode</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
-						<td>Insert addthis or any social bookmarking code</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td>Insert social sharing or bookmarking code</td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Insert flash, videos etc. to your posts, pages and widgets</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr>
 						<td rowspan="4" class="xyz_ips_compare_group"><span>Snippet Management</span></td>
 						<td>Syntax highlighter for snippet creation</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Option to duplicate snippet</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Export snippets</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Import snippets</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr>
 						<td rowspan="3" class="xyz_ips_compare_group"><span>Privilege Management</span></td>
 						<td>Role/User based Snippet Management Privilege</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Role/User based Snippet Usage Privilege</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Master Password for super admin</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr>
 						<td rowspan="5" class="xyz_ips_compare_group"><span>Snippet Targeting</span></td>
 						<td>Geographic Targeting</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Device Targeting</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>User Targeting</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Role Targeting</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Date &amp; Time Targeting</td>
-						<td><?php echo $xyz_ips_cross; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_cross, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr>
 						<td rowspan="3" class="xyz_ips_compare_group"><span>Integration</span></td>
 						<td>Integrate to posts/pages</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Support for shortcodes in widgets</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 					<tr>
 						<td>Dropdown menu in TinyMCE editor to pick snippets easily</td>
-						<td><?php echo $xyz_ips_tick; ?></td>
-						<td><?php echo $xyz_ips_tick; ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
+						<td><?php echo wp_kses( $xyz_ips_tick, $xyz_ips_compare_icon_allowed ); ?></td>
 					</tr>
 
 					<tr class="xyz_ips_compare_footer_row">

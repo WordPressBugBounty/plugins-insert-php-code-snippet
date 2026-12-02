@@ -9,8 +9,10 @@ if ( ! defined( 'ABSPATH' ) )
 
 <?php
 if(isset($_POST['xyz_ips_pre_ads'])){
-	$xyz_ips_pre_ads = intval($_POST['xyz_ips_pre_ads']);
-	update_option('xyz_ips_premium_version_ads',$xyz_ips_pre_ads);
+	if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'ips-psetting_' ) && current_user_can( 'manage_options' ) ) {
+		$xyz_ips_pre_ads = intval( wp_unslash( $_POST['xyz_ips_pre_ads'] ) );
+		update_option('xyz_ips_premium_version_ads',$xyz_ips_pre_ads);
+	}
 }
 
 /*
@@ -42,17 +44,21 @@ if(get_option('xyz_ips_premium_version_ads')==1){
 
 if($_POST && isset($_POST['xyz_ips_credit']))
 {
-	if (! isset( $_REQUEST['_wpnonce'] )|| ! wp_verify_nonce( $_REQUEST['_wpnonce'],'ips-psetting_')){
+	if (! isset( $_REQUEST['_wpnonce'] )|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ),'ips-psetting_')){
 		wp_nonce_ays( 'ips-psetting_' );
 		exit;
 	}
-	$xyz_ips_credit_link=sanitize_text_field($_POST['xyz_ips_credit']);
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to perform this action.', 'insert-php-code-snippet' ) );
+	}
+	$xyz_ips_credit_link=sanitize_text_field(wp_unslash($_POST['xyz_ips_credit']));
 	update_option('xyz_credit_link', $xyz_ips_credit_link);
 }
 
 
-if(!$_POST && isset($_GET['ips_blink'])&&isset($_GET['ips_blink'])=='en'){
-	if (! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( $_REQUEST['_wpnonce'],'ips-blk')){
+$xyz_ips_blink_request = isset( $_GET['ips_blink'] ) ? sanitize_key( wp_unslash( $_GET['ips_blink'] ) ) : '';
+if(!$_POST && $xyz_ips_blink_request === 'en'){
+	if (! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ),'ips-blk')){
 		wp_nonce_ays( 'ips-blk');
 		exit;
 	}
@@ -98,7 +104,7 @@ if((get_option('xyz_credit_link')=="0")&&(get_option('xyz_ips_credit_dismiss')==
 				<?php $ajax_fltr_nonce = wp_create_nonce( "xyz-ips-blink" );?>
 				var dataString = {
 					action: 'ips_backlink',
-					security:'<?php echo $ajax_fltr_nonce; ?>',
+					security:'<?php echo esc_js( $ajax_fltr_nonce ); ?>',
 					enable: stat
 				};
 

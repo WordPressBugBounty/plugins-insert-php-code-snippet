@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) )
         </a>
     </div>
     <div class="xyz_ips_CompareButton">
-             <a href="<?php echo admin_url('admin.php?page=insert-php-code-snippet-about');?>">Compare Specs</a>
+             <a href="<?php echo esc_url( admin_url('admin.php?page=insert-php-code-snippet-about') );?>">Compare Specs</a>
     </div>
 		</div>
 </div>

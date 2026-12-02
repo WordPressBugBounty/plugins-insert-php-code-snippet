@@ -1,9 +1,13 @@
+<?php
+if ( ! defined( 'ABSPATH' ) )
+	exit;
+?>
 <script type="text/javascript">
 $ = jQuery;
 $(document).ready(() => {
-  const XYZ_IPS_INSERTION_LOCATION = <?php echo json_encode(XYZ_IPS_INSERTION_LOCATION); ?>;
-  const XYZ_IPS_INSERTION_METHOD = <?php echo json_encode(XYZ_IPS_INSERTION_METHOD); ?>;
-  const XYZ_IPS_INSERTION_LOCATION_TYPE = <?php echo json_encode(XYZ_IPS_INSERTION_LOCATION_TYPE); ?>;
+  const XYZ_IPS_INSERTION_LOCATION = <?php echo wp_json_encode(XYZ_IPS_INSERTION_LOCATION); ?>;
+  const XYZ_IPS_INSERTION_METHOD = <?php echo wp_json_encode(XYZ_IPS_INSERTION_METHOD); ?>;
+  const XYZ_IPS_INSERTION_LOCATION_TYPE = <?php echo wp_json_encode(XYZ_IPS_INSERTION_LOCATION_TYPE); ?>;
   let xyz_ips_snippetType = $('#xyz_ips_snippetType').val();
   let xyz_ips_insertionMethod = $('#xyz_ips_insertionMethod').val();
 

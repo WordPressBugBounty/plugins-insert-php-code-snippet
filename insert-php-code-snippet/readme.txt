@@ -1,10 +1,10 @@
 === Insert PHP Code Snippet ===
 Contributors: f1logic
 Donate link: http://xyzscripts.com/donate/
-Tags: insert PHP, add PHP, insert PHP code, insert PHP tag, insert PHP snippet, insert PHP code snippet , add PHP code, insert PHP tag, add PHP snippet, add PHP code snippet, integrate PHP codes, raw PHP, embed PHP, PHP inserter, PHP code inserter, PHP snippet inserter
-Requires at least: 5
-Tested up to: 7.1.4
-Stable tag: 1.4.8
+Tags: insert php, php snippet, shortcode, php code, embed php
+Requires at least: 5.0
+Tested up to: 7.1
+Stable tag: 1.4.9
 License: GPLv2 or later
 
 Add PHP code to your pages and posts easily using shortcodes.
@@ -65,6 +65,12 @@ More questions ? [Drop a mail](http://xyzscripts.com/members/support/ "XYZScript
 
 
 == Changelog ==
+
+= 1.4.9 =
+* Improved security, input validation, and data sanitization.
+* Enhanced database query handling and sorting security.
+* Improved nonce verification and capability checks.
+* Fixed minor bugs and improved WordPress/PHP compatibility.
 
 = 1.4.8 =
 * Added Unicode support for snippet titles
